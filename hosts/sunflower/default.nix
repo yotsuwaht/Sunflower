@@ -27,6 +27,7 @@ in
     ../../modules/stylix
     ../../modules/development
     ../../modules/services/postgresql
+    ../../modules/display-manager
     ../../modules/creator
     ../../modules/virtualisation
     ../../modules/hardware/kreo-rgb

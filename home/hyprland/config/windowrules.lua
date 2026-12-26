@@ -389,6 +389,18 @@ hl.window_rule({
 	xray = true,
 })
 
+hl.window_rule({
+  name = "discord-special-workspace",
+  match = { class = "discord" },
+  workspace = "special:discord",
+})
+
+hl.window_rule({
+  name = "spotify-special-workspace",
+  match = { class = "spotify" },
+  workspace = "special:spotify",
+})
+
 -- Hyprland Run Dialog
 hl.window_rule({
 	name = "hyprland-run",

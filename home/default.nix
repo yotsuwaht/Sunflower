@@ -21,6 +21,7 @@ in
     ./mpv
     ./thunar
     ./apps
+    ./rustudio
   ];
 
   xdg.systemDirs.data = [
