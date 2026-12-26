@@ -37,5 +37,7 @@ in
     followTheme = true;
   };
 
+  services.flatpak.enable = true;
+
   networking.hostName = vars.system.hostname;
 }

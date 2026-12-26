@@ -1,3 +1,5 @@
+
+
 { ... }:
 
 let
@@ -11,8 +13,12 @@ in
         name = vars.user.gitUser;
         email = vars.user.email;
       };
+
       init.defaultBranch = "main";
       pull.rebase = false;
+
+      credential.helper = "!gh auth git-credential";
     };
   };
 }
+

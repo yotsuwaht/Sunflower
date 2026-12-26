@@ -115,4 +115,9 @@ in
     executable = true;
     source = ./scripts/sunflower-theme;
   };
+
+  home.file.".local/bin/sunflower-spotify-refresh" = {
+    executable = true;
+    source = ./scripts/spotify-refresh.py;
+  };
 }

@@ -5,7 +5,7 @@ local mainMod = vars.mainMod
 local altMod = vars.altMod
 
 -- Applications
-hl.bind(mainMod .. " + T", hl.dsp.exec_cmd(vars.terminal))
+hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(vars.terminal))
 local closeWindowBind = hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(vars.fileManager))
 hl.bind(mainMod .. " + B", hl.dsp.exec_cmd(vars.browser))
@@ -29,7 +29,11 @@ hl.bind(mainMod .. " + P", hl.dsp.exec_cmd(vars.wallpaper))
 hl.bind(mainMod .. " + V", hl.dsp.exec_cmd(vars.clipboard))
 
 -- Emoji
-hl.bind(mainMod .. " + I", hl.dsp.exec_cmd(vars.emoji))
+hl.bind(mainMod .. " + period", hl.dsp.exec_cmd(vars.emoji))
+
+-- Lock
+
+hl.bind(mainMod .. " + L", hl.dsp.exec_cmd("qs ipc call power toggle"))
 
 -- Focus Movement
 hl.bind(altMod .. " + H", hl.dsp.focus({ direction = "left" }))

@@ -14,6 +14,8 @@ GTK3_DIR="$HOME/.config/gtk-3.0"
 GTK4_DIR="$HOME/.config/gtk-4.0"
 KVANTUM_DIR="$HOME/.config/Kvantum"
 KVANTUM_THEME="$KVANTUM_DIR/Base16Kvantum"
+SPOTIFY_CSS_DIR="$HOME/.config/sunflower/spotify"
+SPOTIFY_CSS="$SPOTIFY_CSS_DIR/spotify-colors.css"
 
 save_active_theme() {
     printf '%s\n' "$theme_id" >"$ACTIVE_THEME"
@@ -149,6 +151,58 @@ reload_hyprland() {
     fi
 }
 
+reload_spotify() {
+    if ! command -v jq >/dev/null 2>&1; then
+        echo "Sunflower: jq is required for Spotify theming." >&2
+        return
+    fi
+
+    mkdir -p "$SPOTIFY_CSS_DIR"
+
+    local colors
+    colors="$(jq -r '.colors' "$theme_json")"
+
+    local get_color
+    get_color() {
+        jq -r --arg key "$1" '.colors[$key] // empty' "$theme_json" |
+            sed 's/^#//'
+    }
+
+    local background background_dark surface
+    local surface_hover surface_active accent accent_active
+    local text text_secondary
+
+    background="$(get_color background)"
+    background_dark="$(get_color backgroundDark)"
+    surface="$(get_color surface)"
+    surface_hover="$(get_color surfaceHover)"
+    surface_active="$(get_color surfaceActive)"
+    accent="$(get_color accent)"
+    accent_active="$(get_color accentActive)"
+    text="$(get_color text)"
+    text_secondary="$(get_color textSecondary)"
+
+    cat >"$SPOTIFY_CSS" <<EOF
+:root {
+    --spice-main: #$background;
+    --spice-sidebar: #$background_dark;
+    --spice-player: #$surface;
+    --spice-card: #$surface_hover;
+    --spice-shadow: #$background_dark;
+    --spice-selected-row: #$surface_active;
+    --spice-button: #$accent;
+    --spice-button-active: #$accent_active;
+    --spice-text: #$text;
+    --spice-subtext: #$text_secondary;
+}
+EOF
+    if command -v sunflower-spotify-refresh >/dev/null 2>&1; then
+         sleep 1
+         sunflower-spotify-refresh
+    fi
+    echo "Sunflower: Spotify colors updated to $selected."
+}
+
 reload_kitty() {
     if ! command -v kitten >/dev/null 2>&1; then
         return
@@ -195,6 +249,39 @@ refresh_zsh() {
     done
 }
 
+reload_hyprlock_theme() {
+    local output="$CONFIG_DIR/hyprlock-colors.conf"
+
+    local get_color
+    get_color() {
+        jq -r --arg key "$1" '.colors[$key] // empty' "$theme_json" |
+            sed 's/^#//'
+    }
+
+    local background surface border accent text muted error
+
+    background="$(get_color background)"
+    surface="$(get_color surface)"
+    border="$(get_color border)"
+    accent="$(get_color accent)"
+    text="$(get_color text)"
+    muted="$(get_color textSecondary)"
+    error="$(get_color error)"
+
+    cat > "$output" <<EOF
+\$lock_background = rgba(${background}ff)
+\$lock_panel = rgba(${surface}e8)
+\$lock_border = rgba(${border}99)
+\$lock_accent = rgb(${accent})
+\$lock_text = rgb(${text})
+\$lock_muted = rgb(${muted})
+\$lock_input = rgba(${surface}bb)
+\$lock_error = rgb(${error})
+EOF
+
+    echo "Sunflower: Hyprlock colors updated to $selected."
+}
+
 main() {
     resolve_theme "$@"
     validate_theme
@@ -204,10 +291,12 @@ main() {
     apply_kvantum
     save_active_theme
 
+    reload_spotify
     reload_hyprland
     reload_kitty
     reload_tmux
     refresh_zsh
+    reload_hyprlock_theme
     printf '%s\n' "Sunflower theme: $selected"
 }
 main "$@"

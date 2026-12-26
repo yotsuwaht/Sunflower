@@ -20,6 +20,12 @@ in
     ./theme
     ./mpv
     ./thunar
+    ./apps
+  ];
+
+  xdg.systemDirs.data = [
+     "/var/lib/flatpak/exports/share"
+     "/home/yobber/.local/share/flatpak/exports/share"
   ];
 
   home.username = vars.user.username;

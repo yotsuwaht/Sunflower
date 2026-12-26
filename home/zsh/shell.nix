@@ -32,6 +32,10 @@
     # Interactive Zsh Configuration
     initContent = ''
 
+      if [[ -o interactive ]]; then
+        fastfetch
+      fi
+
       clear() {
         command clear
         printf '\033[3J'

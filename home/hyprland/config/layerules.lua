@@ -58,3 +58,16 @@ hl.layer_rule({
 	xray = true,
 	order = 15,
 })
+
+-- Sunflower Power Menu
+
+hl.layer_rule({
+    name = "sunflower-power-menu",
+    match = {
+        namespace = "^sunflower-power-menu$",
+    },
+    blur = true,
+    blur_popups = true,
+    ignore_alpha = 0.0,
+    order = 12,
+})

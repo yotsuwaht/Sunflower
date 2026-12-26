@@ -31,6 +31,7 @@ in
 
     # Hyprland Configuration Modules
     "hypr/config".source = ./config;
+    "hypr/hyprlock.conf".source = ./hyprlock.conf;
   }
   // mkScriptAttrs "hypr/scripts";
 

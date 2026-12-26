@@ -24,6 +24,11 @@
       url = "github:youwen5/zen-browser-flake";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    spicetify-nix = {
+        url = "github:Gerg-L/spicetify-nix";
+        inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   outputs =
@@ -35,6 +40,7 @@
       stylix,
       apple-fonts,
       zen-browser,
+      spicetify-nix,
       ...
     }:
     let
@@ -70,6 +76,9 @@
             {
               home-manager.useGlobalPkgs = true;
               home-manager.useUserPackages = true;
+              home-manager.sharedModules = [
+                inputs.spicetify-nix.homeManagerModules.default
+              ];
               home-manager.extraSpecialArgs = {
                 inherit vars;
                 inherit inputs;

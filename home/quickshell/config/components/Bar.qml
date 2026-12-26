@@ -458,6 +458,38 @@ PanelWindow {
 
                 opacity: root.reveal
             }
+
+            Separator {
+                reveal: root.reveal
+            }
+
+            Item {
+                Layout.preferredWidth: 30 * root.reveal
+                Layout.preferredHeight: Core.Theme.moduleHeight
+
+                visible: root.modulesVisible
+                opacity: root.reveal
+
+                Text {
+                    anchors.centerIn: parent
+
+                    text: Core.Icons.power
+                    color: Core.Theme.foreground
+                    font.family: Core.Theme.iconFont
+                    font.pixelSize: Core.Theme.iconSize
+                }
+
+                MouseArea {
+                    anchors.fill: parent
+                    cursorShape: Qt.PointingHandCursor
+
+                    onClicked: {
+                        Quickshell.execDetached([
+                            "qs", "ipc", "call", "power", "toggle"
+                        ]);
+                    }
+                }
+            }
         }
 
         // POPUP CONTENT

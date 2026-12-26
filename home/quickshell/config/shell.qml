@@ -8,7 +8,11 @@ import "modules"
 
 Scope {
     id: root
+
     Bar {}
+    PowerMenu {}
+
+
     NetworkPopup {}
     BluetoothPopup {}
     BatteryPopup {}

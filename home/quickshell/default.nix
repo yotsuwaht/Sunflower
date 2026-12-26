@@ -18,6 +18,7 @@ in
     wtype
     wl-clipboard
     cava
+    hyprlock
   ];
 
   xdg.configFile."quickshell".source = quickshellConfig;

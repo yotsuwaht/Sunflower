@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+
+if [[ "$1" == "pre" ]]; then
+    loginctl lock-session
+fi

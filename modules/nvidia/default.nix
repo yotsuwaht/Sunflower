@@ -1,4 +1,6 @@
-{ ... }:
+
+
+{ config, ... }:
 
 let
   vars = import ../../lib/variables.nix;
@@ -13,8 +15,11 @@ in
         ];
 
         hardware.nvidia = {
-          open = true;
+          open = false;
+          package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
           modesetting.enable = true;
+          powerManagement.enable = true;
+
           prime = {
             offload.enable = true;
             offload.enableOffloadCmd = true;
@@ -28,3 +33,4 @@ in
         services.xserver.videoDrivers = [ "modesetting" ];
       };
 }
+

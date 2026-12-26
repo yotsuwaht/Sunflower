@@ -1,14 +1,14 @@
 {
   user = {
-    username = "subha";
-    name = "Subha";
-    gitUser = "subha279";
-    email = "111702137+subha279@users.noreply.github.com";
+    username = "yobber";
+    name = "yobberbyte";
+    gitUser = "yotsuwaht";
+    email = "jacobadvincula021@gmail.com";
   };
 
   system = {
-    hostname = "subha";
-    timezone = "Asia/Kolkata";
+    hostname = "yobber-nix";
+    timezone = "Asia/Manila";
     locale = "en_US.UTF-8";
   };
 
